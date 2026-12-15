@@ -113,6 +113,7 @@ button, input, textarea, select {
   align-items: center;
   flex-wrap: wrap;
   gap: 8px;
+  max-width: 1320px;
 }
 
 .top-bar-left {
@@ -179,6 +180,8 @@ button, input, textarea, select {
   justify-content: space-between;
   align-items: center;
   height: 80px;
+  max-width: 1320px;
+  gap: 16px;
 }
 
 /* Logo */
@@ -186,6 +189,7 @@ button, input, textarea, select {
   display: flex;
   align-items: center;
   gap: 12px;
+  flex-shrink: 0;
 }
 
 .logo-symbol {
@@ -198,6 +202,7 @@ button, input, textarea, select {
   justify-content: center;
   color: white;
   box-shadow: 0 4px 10px rgba(242, 101, 34, 0.3);
+  flex-shrink: 0;
 }
 
 .logo-text-group {
@@ -211,6 +216,7 @@ button, input, textarea, select {
   color: var(--secondary-dark);
   letter-spacing: 0.5px;
   line-height: 1.2;
+  white-space: nowrap;
 }
 
 .logo-main {
@@ -222,6 +228,7 @@ button, input, textarea, select {
   display: flex;
   align-items: baseline;
   gap: 4px;
+  white-space: nowrap;
 }
 
 .logo-main span {
@@ -234,15 +241,21 @@ button, input, textarea, select {
 .nav-menu {
   display: flex;
   align-items: center;
-  gap: 22px;
+  gap: 18px;
+  flex-shrink: 1;
+}
+
+.nav-menu li {
+  white-space: nowrap;
 }
 
 .nav-link {
   font-weight: 700;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   color: var(--text-main);
   position: relative;
   padding: 8px 0;
+  white-space: nowrap;
 }
 
 .nav-link::after {
@@ -270,14 +283,16 @@ button, input, textarea, select {
 .header-cta-btn {
   background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
   color: var(--white);
-  padding: 10px 20px;
+  padding: 9px 18px;
   border-radius: var(--radius-full);
   font-weight: 700;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   box-shadow: 0 4px 12px rgba(242, 101, 34, 0.25);
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .header-cta-btn:hover {
@@ -540,6 +555,7 @@ button, input, textarea, select {
 /* Hero Visual Card */
 .hero-visual {
   position: relative;
+  padding: 16px 16px;
 }
 
 .hero-main-card {
@@ -549,44 +565,47 @@ button, input, textarea, select {
   box-shadow: var(--shadow-lg);
   border: 1px solid var(--border-warm);
   position: relative;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .hero-illustration {
   width: 100%;
-  height: 320px;
+  min-height: 340px;
   border-radius: var(--radius-md);
   background: linear-gradient(135deg, #FFF0E6 0%, #EBF8EE 100%);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 20px;
+  padding: 28px 20px;
   text-align: center;
 }
 
 .floating-badge {
   position: absolute;
-  background: var(--white);
-  padding: 12px 18px;
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(8px);
+  padding: 11px 16px;
   border-radius: var(--radius-md);
-  box-shadow: var(--shadow-md);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
   display: flex;
   align-items: center;
   gap: 12px;
   border: 1px solid var(--border-color);
   animation: float 4s ease-in-out infinite;
+  z-index: 2;
+  white-space: nowrap;
 }
 
 .floating-badge.badge-top {
-  top: 10px;
-  left: -20px;
+  top: -12px;
+  left: -12px;
   animation-delay: 0s;
 }
 
 .floating-badge.badge-bottom {
-  bottom: 20px;
-  right: -20px;
+  bottom: -12px;
+  right: -12px;
   animation-delay: 2s;
 }
 
@@ -1754,7 +1773,56 @@ button, input, textarea, select {
 /* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
+@media (max-width: 1200px) {
+  .nav-menu {
+    gap: 12px;
+  }
+  .nav-link {
+    font-size: 0.86rem;
+  }
+  .header-cta-btn {
+    padding: 8px 14px;
+    font-size: 0.84rem;
+  }
+}
+
 @media (max-width: 1024px) {
+  .main-header .container {
+    gap: 10px;
+    padding: 0 16px;
+  }
+  .logo-container {
+    gap: 8px;
+  }
+  .logo-symbol {
+    width: 40px;
+    height: 40px;
+  }
+  .logo-symbol svg {
+    width: 22px;
+    height: 22px;
+  }
+  .logo-sub {
+    font-size: 0.62rem;
+  }
+  .logo-main {
+    font-size: 1.25rem;
+  }
+  .logo-main span {
+    font-size: 1rem;
+  }
+  .nav-menu {
+    gap: 8px;
+  }
+  .nav-link {
+    font-size: 0.8rem;
+  }
+  .header-cta-btn {
+    padding: 7px 10px;
+    font-size: 0.8rem;
+    gap: 4px;
+  }
+
   .hero-grid {
     grid-template-columns: 1fr;
     gap: 40px;
@@ -1802,6 +1870,44 @@ button, input, textarea, select {
   
   .hero-title {
     font-size: 2rem;
+  }
+
+  .hero-visual {
+    padding: 12px 6px;
+  }
+
+  .hero-illustration {
+    min-height: 300px;
+    padding: 24px 16px;
+  }
+
+  .floating-badge {
+    padding: 8px 12px;
+    gap: 8px;
+  }
+
+  .badge-icon {
+    width: 32px;
+    height: 32px;
+    font-size: 0.95rem;
+  }
+
+  .badge-text-title {
+    font-size: 0.78rem;
+  }
+
+  .badge-text-sub {
+    font-size: 0.68rem;
+  }
+
+  .floating-badge.badge-top {
+    top: -8px;
+    left: 4px;
+  }
+
+  .floating-badge.badge-bottom {
+    bottom: -8px;
+    right: 4px;
   }
   
   .hero-actions {
