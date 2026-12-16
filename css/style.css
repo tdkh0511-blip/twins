@@ -42,6 +42,7 @@
   
   --transition: all 0.25s ease-in-out;
   --max-width: 1200px;
+  --header-max-width: 1320px;
 }
 
 /* Reset & Base */
@@ -113,7 +114,7 @@ button, input, textarea, select {
   align-items: center;
   flex-wrap: wrap;
   gap: 8px;
-  max-width: 1320px;
+  max-width: var(--header-max-width);
 }
 
 .top-bar-left {
@@ -175,12 +176,16 @@ button, input, textarea, select {
   transition: var(--transition);
 }
 
+.main-header.scrolled {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
 .main-header .container {
   display: flex;
   justify-content: space-between;
   align-items: center;
   height: 80px;
-  max-width: 1320px;
+  max-width: var(--header-max-width);
   gap: 16px;
 }
 
@@ -555,7 +560,7 @@ button, input, textarea, select {
 /* Hero Visual Card */
 .hero-visual {
   position: relative;
-  padding: 16px 16px;
+  padding: 16px;
 }
 
 .hero-main-card {
@@ -1371,6 +1376,11 @@ button, input, textarea, select {
 }
 
 .faq-question {
+  width: 100%;
+  border: none;
+  background: none;
+  font: inherit;
+  text-align: left;
   padding: 22px 26px;
   display: flex;
   align-items: center;
@@ -1378,6 +1388,11 @@ button, input, textarea, select {
   cursor: pointer;
   user-select: none;
   gap: 15px;
+}
+
+.faq-question:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
 }
 
 .faq-q-text {
@@ -1422,7 +1437,7 @@ button, input, textarea, select {
 }
 
 .faq-item.active .faq-answer {
-  max-height: 300px;
+  max-height: 600px;
   padding: 20px 26px 26px;
   border-top: 1px solid var(--border-color);
 }
@@ -1787,40 +1802,17 @@ button, input, textarea, select {
 }
 
 @media (max-width: 1024px) {
-  .main-header .container {
-    gap: 10px;
-    padding: 0 16px;
+  .top-bar {
+    display: none;
   }
-  .logo-container {
-    gap: 8px;
-  }
-  .logo-symbol {
-    width: 40px;
-    height: 40px;
-  }
-  .logo-symbol svg {
-    width: 22px;
-    height: 22px;
-  }
-  .logo-sub {
-    font-size: 0.62rem;
-  }
-  .logo-main {
-    font-size: 1.25rem;
-  }
-  .logo-main span {
-    font-size: 1rem;
-  }
-  .nav-menu {
-    gap: 8px;
-  }
-  .nav-link {
-    font-size: 0.8rem;
-  }
+
+  .nav-menu,
   .header-cta-btn {
-    padding: 7px 10px;
-    font-size: 0.8rem;
-    gap: 4px;
+    display: none;
+  }
+
+  .mobile-toggle {
+    display: flex;
   }
 
   .hero-grid {
@@ -1855,19 +1847,6 @@ button, input, textarea, select {
 }
 
 @media (max-width: 768px) {
-  .top-bar {
-    display: none;
-  }
-  
-  .nav-menu,
-  .header-cta-btn {
-    display: none;
-  }
-  
-  .mobile-toggle {
-    display: flex;
-  }
-  
   .hero-title {
     font-size: 2rem;
   }
@@ -1962,4 +1941,118 @@ button, input, textarea, select {
   .footer-grid {
     grid-template-columns: 1fr;
   }
+}
+
+/* ==========================================================================
+   Extracted Component & Utility Styles (from inline styles)
+   ========================================================================== */
+.mobile-contact-btn {
+  width: 100%;
+  justify-content: center;
+}
+
+.hero-illustration-svg {
+  width: 96px;
+  height: 96px;
+}
+
+.hero-illustration-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin-top: 15px;
+  color: #1A202C;
+}
+
+.hero-illustration-desc {
+  font-size: 0.88rem;
+  color: #718096;
+  margin-top: 6px;
+}
+
+.news-more-link {
+  font-size: 0.85rem;
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.about-ceo-note {
+  font-weight: 700;
+  color: var(--text-main);
+  margin-top: 20px;
+}
+
+.tel-link-careplan {
+  color: var(--secondary-dark);
+}
+
+.area-main-title {
+  font-size: 1.35rem;
+  font-weight: 800;
+  margin-bottom: 20px;
+}
+
+.area-badge-icon {
+  font-size: 2.8rem;
+  margin-bottom: 10px;
+}
+
+.area-station-title {
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: #1A202C;
+}
+
+.area-station-desc {
+  font-size: 0.9rem;
+  color: #4A5568;
+  margin-top: 6px;
+}
+
+.contact-tel-heading {
+  font-size: 1.35rem;
+  font-weight: 800;
+  margin-bottom: 24px;
+  color: #1A202C;
+}
+
+.contact-office-address {
+  font-size: 0.88rem;
+  color: #718096;
+  line-height: 1.7;
+  padding-top: 20px;
+  border-top: 1px dashed var(--border-warm);
+}
+
+.footer-logo {
+  margin-bottom: 12px;
+}
+
+.footer-symbol {
+  background: var(--primary);
+}
+
+.footer-company-sub {
+  color: #A0AEC0;
+  font-size: 0.7rem;
+}
+
+.footer-company-main {
+  color: white;
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+.footer-legal-links {
+  color: #A0AEC0;
+  font-size: 0.85rem;
+}
+
+.footer-legal-link {
+  color: #A0AEC0;
+  transition: var(--transition);
+}
+
+.footer-legal-link:hover {
+  color: var(--white);
+  text-decoration: underline;
 }

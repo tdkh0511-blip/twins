@@ -12,21 +12,27 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function toggleMobileMenu(open) {
     if (open) {
-      mobileToggle.classList.add('active');
-      mobileNav.classList.add('open');
-      mobileBackdrop.classList.add('open');
+      if (mobileToggle) {
+        mobileToggle.classList.add('active');
+        mobileToggle.setAttribute('aria-expanded', 'true');
+      }
+      if (mobileNav) mobileNav.classList.add('open');
+      if (mobileBackdrop) mobileBackdrop.classList.add('open');
       document.body.style.overflow = 'hidden';
     } else {
-      mobileToggle.classList.remove('active');
-      mobileNav.classList.remove('open');
-      mobileBackdrop.classList.remove('open');
+      if (mobileToggle) {
+        mobileToggle.classList.remove('active');
+        mobileToggle.setAttribute('aria-expanded', 'false');
+      }
+      if (mobileNav) mobileNav.classList.remove('open');
+      if (mobileBackdrop) mobileBackdrop.classList.remove('open');
       document.body.style.overflow = '';
     }
   }
 
   if (mobileToggle) {
     mobileToggle.addEventListener('click', () => {
-      const isOpen = mobileNav.classList.contains('open');
+      const isOpen = mobileNav && mobileNav.classList.contains('open');
       toggleMobileMenu(!isOpen);
     });
   }
@@ -39,20 +45,18 @@ document.addEventListener('DOMContentLoaded', () => {
     link.addEventListener('click', () => toggleMobileMenu(false));
   });
 
-  // 2. Sticky Header Elevation on Scroll
+  // 2. Sticky Header Elevation & Back to Top & Active Navigation on Scroll
   const mainHeader = document.querySelector('.main-header');
   const backToTopBtn = document.getElementById('backToTop');
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-link');
 
-  window.addEventListener('scroll', () => {
+  function onScrollHandler() {
     const scrollY = window.scrollY;
 
-    // Header shadow enhancement
+    // Header elevation class toggle
     if (mainHeader) {
-      if (scrollY > 50) {
-        mainHeader.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.1)';
-      } else {
-        mainHeader.style.boxShadow = '0 2px 4px rgba(0, 0, 0, 0.04)';
-      }
+      mainHeader.classList.toggle('scrolled', scrollY > 50);
     }
 
     // Back to top visibility
@@ -63,7 +67,27 @@ document.addEventListener('DOMContentLoaded', () => {
         backToTopBtn.classList.remove('show');
       }
     }
-  });
+
+    // Active Navigation Link Highlighting
+    const scrollPos = scrollY + 120;
+    sections.forEach(section => {
+      const top = section.offsetTop;
+      const height = section.offsetHeight;
+      const id = section.getAttribute('id');
+
+      if (scrollPos >= top && scrollPos < top + height) {
+        navLinks.forEach(link => {
+          link.classList.remove('active');
+          if (link.getAttribute('href') === `#${id}`) {
+            link.classList.add('active');
+          }
+        });
+      }
+    });
+  }
+
+  window.addEventListener('scroll', onScrollHandler, { passive: true });
+  onScrollHandler();
 
   if (backToTopBtn) {
     backToTopBtn.addEventListener('click', () => {
@@ -74,29 +98,34 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 3. FAQ Accordion
+  // 3. FAQ Accordion (with Keyboard accessibility & ARIA support)
   const faqItems = document.querySelectorAll('.faq-item');
   faqItems.forEach(item => {
     const question = item.querySelector('.faq-question');
     if (question) {
       question.addEventListener('click', () => {
         const isActive = item.classList.contains('active');
-        
-        // Close others for clean accordion experience (optional, lets you keep only one open or multiple)
+
+        // Close others for clean accordion experience
         faqItems.forEach(otherItem => {
           if (otherItem !== item) {
             otherItem.classList.remove('active');
+            const otherQ = otherItem.querySelector('.faq-question');
+            if (otherQ) otherQ.setAttribute('aria-expanded', 'false');
           }
         });
 
         item.classList.toggle('active', !isActive);
+        question.setAttribute('aria-expanded', String(!isActive));
       });
     }
   });
 
-  // Open first FAQ by default
+  // Open first FAQ by default and sync aria-expanded
   if (faqItems.length > 0) {
     faqItems[0].classList.add('active');
+    const firstQ = faqItems[0].querySelector('.faq-question');
+    if (firstQ) firstQ.setAttribute('aria-expanded', 'true');
   }
 
   // 4. Contact Form Validation & Submission Modal
@@ -108,12 +137,13 @@ document.addEventListener('DOMContentLoaded', () => {
     contactForm.addEventListener('submit', (e) => {
       e.preventDefault();
 
+      const inquiryType = document.getElementById('inquiryType') ? document.getElementById('inquiryType').value : '';
       const name = document.getElementById('userName').value.trim();
       const tel = document.getElementById('userTel').value.trim();
       const message = document.getElementById('userMessage').value.trim();
 
-      if (!name || !tel || !message) {
-        alert('必須項目（お名前、電話番号、お問い合わせ内容）をご入力ください。');
+      if (!inquiryType || !name || !tel || !message) {
+        alert('必須項目（お問い合わせ項目、お名前、電話番号、お問い合わせ内容）をご入力ください。');
         return;
       }
 
@@ -139,29 +169,15 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 5. Active Navigation Link Highlighting on Scroll
-  const sections = document.querySelectorAll('section[id]');
-  const navLinks = document.querySelectorAll('.nav-link');
-
-  function updateActiveNavLink() {
-    const scrollPos = window.scrollY + 120;
-
-    sections.forEach(section => {
-      const top = section.offsetTop;
-      const height = section.offsetHeight;
-      const id = section.getAttribute('id');
-
-      if (scrollPos >= top && scrollPos < top + height) {
-        navLinks.forEach(link => {
-          link.classList.remove('active');
-          if (link.getAttribute('href') === `#${id}`) {
-            link.classList.add('active');
-          }
-        });
+  // 5. Close Mobile Menu or Modal with Escape Key
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (mobileNav && mobileNav.classList.contains('open')) {
+        toggleMobileMenu(false);
       }
-    });
-  }
-
-  window.addEventListener('scroll', updateActiveNavLink);
-  updateActiveNavLink();
+      if (successModal && successModal.classList.contains('open')) {
+        successModal.classList.remove('open');
+      }
+    }
+  });
 });
