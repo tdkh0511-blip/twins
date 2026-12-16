@@ -73,7 +73,7 @@
       </a>
 
       <!-- Mobile Hamburger Toggle -->
-      <button class="mobile-toggle" id="mobileToggle" aria-label="メニューを開く">
+      <button class="mobile-toggle" id="mobileToggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="mobileNav">
         <span></span>
         <span></span>
         <span></span>
@@ -102,12 +102,15 @@
         <a href="tel:xxxxxxxxxx" class="contact-tel-num">xxxx-xxx-xxxx</a>
         <div class="contact-tel-hours">営業時間: 8:30〜17:30 (緊急時24時間)</div>
       </div>
-      <a href="#contact" class="btn-primary" style="width: 100%; justify-content: center;">お問い合わせフォーム</a>
+      <a href="#contact" class="btn-primary mobile-contact-btn">お問い合わせフォーム</a>
     </div>
   </aside>
 
-  <!-- Hero Section -->
-  <section class="hero-section" id="home">
+  <!-- Main Content Landmark -->
+  <main id="main-content">
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="home">
     <div class="container">
       <div class="hero-grid">
         <div class="hero-text-col">
@@ -156,18 +159,18 @@
         <div class="hero-visual">
           <div class="hero-main-card">
             <div class="hero-illustration">
-              <svg width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="#F26522" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <svg class="hero-illustration-svg" viewBox="0 0 24 24" fill="none" stroke="#F26522" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
                 <path d="M12 5v14"/>
                 <path d="M5 12h14"/>
               </svg>
-              <h3 style="font-size: 1.25rem; font-weight: 800; margin-top: 15px; color: #1A202C;">地域に寄り添う在宅ケア</h3>
-              <p style="font-size: 0.88rem; color: #718096; margin-top: 6px;">ツインズリハビリ訪問看護ステーション<br>ツインズケアプランセンター</p>
+              <h3 class="hero-illustration-title">地域に寄り添う在宅ケア</h3>
+              <p class="hero-illustration-desc">ツインズリハビリ訪問看護ステーション<br>ツインズケアプランセンター</p>
             </div>
 
             <!-- Floating Badges -->
             <div class="floating-badge badge-top">
-              <div class="badge-icon orange">❤️</div>
+              <div class="badge-icon orange" aria-hidden="true">❤️</div>
               <div>
                 <div class="badge-text-title">アットホームなチームケア</div>
                 <div class="badge-text-sub">家族のような温かいサポート</div>
@@ -175,7 +178,7 @@
             </div>
 
             <div class="floating-badge badge-bottom">
-              <div class="badge-icon green">🌿</div>
+              <div class="badge-icon green" aria-hidden="true">🌿</div>
               <div>
                 <div class="badge-text-title">言語聴覚士・理学療法士</div>
                 <div class="badge-text-sub">専門的リハビリ＆嚥下訓練</div>
@@ -196,7 +199,7 @@
           <span class="news-date">2026.11.15</span>
           <a href="#contact" class="news-title">在宅リハビリおよび訪問看護のご相談を随時受け付けております（見学・相談無料）</a>
         </div>
-        <a href="#contact" style="font-size: 0.85rem; color: var(--primary); font-weight: 700;">一覧を見る &rarr;</a>
+        <a href="#contact" class="news-more-link">一覧を見る &rarr;</a>
       </div>
     </div>
   </section>
@@ -230,7 +233,7 @@
             <p>
               病気や障がいを抱えても、「住み慣れた自宅で、自分らしく笑顔で暮らしたい」という願いを全力でお手伝いします。スタッフ同士が助け合い、笑顔で働ける環境こそが、最高のケアをご利用者様に届ける源泉だと信じています。
             </p>
-            <p style="font-weight: 700; color: var(--text-main); margin-top: 20px;">
+            <p class="about-ceo-note">
               代表取締役 xxxx
             </p>
           </div>
@@ -356,7 +359,7 @@
           </div>
           <div class="service-phone-direct">
             <span>直通電話:</span>
-            <a href="tel:xxxxxxxxxx" style="color: var(--secondary-dark);">xxxx-xxx-xxxx</a>
+            <a href="tel:xxxxxxxxxx" class="tel-link-careplan">xxxx-xxx-xxxx</a>
           </div>
         </div>
 
@@ -505,7 +508,7 @@
       <div class="area-box">
         <div class="area-grid">
           <div>
-            <h3 style="font-size: 1.35rem; font-weight: 800; margin-bottom: 20px;">主な重点対応地域</h3>
+            <h3 class="area-main-title">主な重点対応地域</h3>
             <div class="area-list">
               <div class="area-badge">
                 <div class="area-badge-icon">📍</div>
@@ -532,9 +535,9 @@
           </div>
 
           <div class="area-map-mock">
-            <div style="font-size: 2.8rem; margin-bottom: 10px;">🗺️</div>
-            <h4 style="font-weight: 800; font-size: 1.15rem; color: #1A202C;">阪急・モノレール「南茨木駅」からすぐ</h4>
-            <p style="font-size: 0.9rem; color: #4A5568; margin-top: 6px;">
+            <div class="area-badge-icon">🗺️</div>
+            <h4 class="area-station-title">阪急・モノレール「南茨木駅」からすぐ</h4>
+            <p class="area-station-desc">
               交通アクセス抜群の拠点を構えているため、<br>北摂各地へスピーディに訪問看護車・自転車で伺います。
             </p>
           </div>
@@ -643,8 +646,8 @@
       </div>
 
       <div class="faq-list">
-        <div class="faq-item">
-          <div class="faq-question">
+        <div class="faq-item active">
+          <button type="button" class="faq-question" aria-expanded="true">
             <div class="faq-q-text">
               <span class="q-badge">Q</span>
               <span>介護保険と医療保険のどちらが適用されますか？</span>
@@ -652,7 +655,7 @@
             <svg class="faq-icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <polyline points="6 9 12 15 18 9"/>
             </svg>
-          </div>
+          </button>
           <div class="faq-answer">
             <div class="faq-a-inner">
               <span class="a-badge">A</span>
@@ -664,7 +667,7 @@
         </div>
 
         <div class="faq-item">
-          <div class="faq-question">
+          <button type="button" class="faq-question" aria-expanded="false">
             <div class="faq-q-text">
               <span class="q-badge">Q</span>
               <span>リハビリテーションだけを依頼することはできますか？</span>
@@ -672,7 +675,7 @@
             <svg class="faq-icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <polyline points="6 9 12 15 18 9"/>
             </svg>
-          </div>
+          </button>
           <div class="faq-answer">
             <div class="faq-a-inner">
               <span class="a-badge">A</span>
@@ -684,7 +687,7 @@
         </div>
 
         <div class="faq-item">
-          <div class="faq-question">
+          <button type="button" class="faq-question" aria-expanded="false">
             <div class="faq-q-text">
               <span class="q-badge">Q</span>
               <span>夜間や休日に容態が急変した場合はどうなりますか？</span>
@@ -692,7 +695,7 @@
             <svg class="faq-icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <polyline points="6 9 12 15 18 9"/>
             </svg>
-          </div>
+          </button>
           <div class="faq-answer">
             <div class="faq-a-inner">
               <span class="a-badge">A</span>
@@ -704,7 +707,7 @@
         </div>
 
         <div class="faq-item">
-          <div class="faq-question">
+          <button type="button" class="faq-question" aria-expanded="false">
             <div class="faq-q-text">
               <span class="q-badge">Q</span>
               <span>ケアプランの相談や作成には費用がかかりますか？</span>
@@ -712,7 +715,7 @@
             <svg class="faq-icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <polyline points="6 9 12 15 18 9"/>
             </svg>
-          </div>
+          </button>
           <div class="faq-answer">
             <div class="faq-a-inner">
               <span class="a-badge">A</span>
@@ -739,7 +742,7 @@
         <!-- Direct Phone & Office Info -->
         <div class="contact-info-panel">
           <div>
-            <h3 style="font-size: 1.35rem; font-weight: 800; margin-bottom: 24px; color: #1A202C;">お電話でのお問い合わせ</h3>
+            <h3 class="contact-tel-heading">お電話でのお問い合わせ</h3>
 
             <div class="contact-tel-card">
               <div class="contact-tel-title">ツインズリハビリ訪問看護ステーション</div>
@@ -749,12 +752,12 @@
 
             <div class="contact-tel-card">
               <div class="contact-tel-title">ツインズケアプランセンター（居宅介護支援）</div>
-              <a href="tel:xxxxxxxxxx" class="contact-tel-num" style="color: var(--secondary-dark);">xxxx-xxx-xxxx</a>
+              <a href="tel:xxxxxxxxxx" class="contact-tel-num tel-link-careplan">xxxx-xxx-xxxx</a>
               <div class="contact-tel-hours">営業時間: 8:30〜17:30 (日曜・お盆・年末年始休)</div>
             </div>
           </div>
 
-          <div style="font-size: 0.88rem; color: #718096; line-height: 1.7; padding-top: 20px; border-top: 1px dashed var(--border-warm);">
+          <div class="contact-office-address">
             <strong>所在地：</strong><br>
             〒xxx-xxxx xxxx<br>
             （阪急京都線・大阪モノレール「南茨木駅」徒歩5分）
@@ -802,21 +805,22 @@
       </div>
     </div>
   </section>
+  </main>
 
   <!-- Main Footer -->
   <footer class="main-footer">
     <div class="container">
       <div class="footer-grid">
         <div>
-          <div class="logo-container" style="margin-bottom: 12px;">
-            <div class="logo-symbol" style="background: var(--primary);">
+          <div class="logo-container footer-logo">
+            <div class="logo-symbol footer-symbol">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                 <path d="M12 21a9 9 0 0 0 9-9c0-4.97-4.03-9-9-9S3 7.03 3 12a9 9 0 0 0 9 9z"/>
               </svg>
             </div>
             <div class="logo-text-group">
-              <span style="color: #A0AEC0; font-size: 0.7rem;">株式会社Twins family</span>
-              <div style="color: white; font-size: 1.3rem; font-weight: 800;">Twins family</div>
+              <span class="footer-company-sub">株式会社Twins family</span>
+              <div class="footer-company-main">Twins family</div>
             </div>
           </div>
           <p class="footer-col-desc">
@@ -858,7 +862,7 @@
       </div>
 
       <div class="footer-bottom">
-        <div>プライバシーポリシー（個人情報保護方針） | サイトマップ</div>
+        <div class="footer-legal-links"><a href="#" class="footer-legal-link">プライバシーポリシー（個人情報保護方針）</a> | <a href="#" class="footer-legal-link">サイトマップ</a></div>
         <div class="footer-copyright">&copy; Twins family Co., Ltd. All Rights Reserved.</div>
       </div>
     </div>
@@ -872,10 +876,10 @@
   </button>
 
   <!-- Submission Success Modal -->
-  <div class="modal-overlay" id="successModal">
+  <div class="modal-overlay" id="successModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-box">
       <div class="modal-icon">✓</div>
-      <h3 class="modal-title">お問い合わせを受け付けました</h3>
+      <h3 class="modal-title" id="modalTitle">お問い合わせを受け付けました</h3>
       <p class="modal-message">
         お問い合わせいただきありがとうございます。<br>
         内容を確認の上、担当者より折り返しご連絡差し上げます。緊急のご用件の場合は、お電話にて直接ご連絡ください。
